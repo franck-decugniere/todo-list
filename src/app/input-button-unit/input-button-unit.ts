@@ -8,8 +8,12 @@ import {Component, signal} from '@angular/core';
       input-button-unit works!
       The item title is: {{ title() }}
     </p>
-    <input [value]="title()"/>
-    <button>Save</button>
+    <input [value]="title()"
+           (keyup.enter)="changeTitle(getInputValue($event))"/>
+    <button (click)="changeTitle('button clicked')">Save</button>
+    <br/>
+    <input #input2 [value]="title()">
+    <button (click)="changeTitle(input2.value)">Save</button>
   `,
   styleUrl: './input-button-unit.scss',
 })
@@ -25,5 +29,9 @@ export class InputButtonUnit {
 
   changeTitle(newtitle: string) {
     this.title.set(newtitle);
+  }
+
+  getInputValue(event: Event) {
+    return (event.target as HTMLInputElement).value;
   }
 }
