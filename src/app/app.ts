@@ -23,10 +23,21 @@ import {InputButtonUnit} from './input-button-unit/input-button-unit';
       Welcome to {{ title() }} !
     </h1>
     <app-input-button-unit></app-input-button-unit>
+    <ul>
+      @for(todoItem of todoList(); track todoItem.title) {
+        <li>
+          @if($index%2==0) {
+            - {{ todoItem.title}}
+          } @else {
+            + {{ todoItem.title}}
+          }
+        </li>
+      }
+    </ul>
   `,
   styleUrl: './app.scss'
 })
-export class App {
+export class AppComponent {
   /**
    * The title of the application, managed as an Angular Signal.
    * Signals are a new way to manage state in Angular that provides fine-grained reactivity.
@@ -36,4 +47,12 @@ export class App {
    */
   protected readonly title = signal('todo-list');
 
+  protected todoList = signal([
+    {title: 'install NodeJS'},
+    {title: 'install Angular CLI'},
+    {title: 'create new app'},
+    {title: 'serve app'},
+    {title: 'develop app'},
+    {title: 'deploy app'},
+  ])
 }
